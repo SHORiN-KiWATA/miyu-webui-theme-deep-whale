@@ -286,14 +286,15 @@
 }
 /* 框上面那一排（人格、预设、工作区的按钮，在跑时的那一行）让出丝带和蝴蝶结 */
 :root[data-skin="maid"] .dock-above { margin-bottom: 18px; }
-/* 框上面那一叠（待办、在跑时的那一行、循环下次、长期目标）也落在背景图上：有东西露着时垫一块半透明的瓷白，同框下面那一行
-   （2026-11-14 UI review 第 2 条：原来字直接压在女仆插画上看不清）；不加磨砂，理由同框下面那一行 */
-/* 在跑时的那一行（运行状态行、循环的下次）自带的下边空是留给框的一行（--pulse-gap，20px），包进瓷白里就成了字下面一大截空白：
-   这里换成和上边一样的 --pulse-clear，上下对称；和框之间的空由上面的 margin-bottom 给。左右不再垫，那一行自带的 19px 内边距本来就和框里的字对齐 */
-:root[data-skin="maid"] .dock-above { --pulse-gap: var(--pulse-clear); }
-:root[data-skin="maid"] .dock-above:has(> .unfold.is-on) { position: relative; isolation: isolate; padding: 4px 0; }
-/* 那块瓷白画在底下一层，右边停在吉祥物站的那一格前面（--character-lane），它站在框上、不站进这块里 */
-:root[data-skin="maid"] .dock-above:has(> .unfold.is-on)::before { content: ""; position: absolute; z-index: -1; inset: 0 var(--character-lane, 0px) 0 0; border-radius: 16px; background: color-mix(in srgb, var(--surface-1) 86%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent); }
+/* 回答时框上面那一行（运行状态行连排着的话、循环的下次）也落在背景图上：各垫一块半透明的瓷白，同框下面那一行
+   （2026-11-14 UI review 第 2 条：原来字直接压在女仆插画上看不清）；不加磨砂，理由同框下面那一行。
+   瓷白只包住字，宽跟着字走（12-10 主人：原来铺满一整行，字短时右边空一大截）；左边那块从框的左沿起，字照旧和框里的字对齐。
+   外面一层裁掉超出的部分，细金边画在里侧（inset），不画在外面被裁掉 */
+:root[data-skin="maid"] .pulse-body, :root[data-skin="maid"] .loop-pill { box-sizing: border-box; border-radius: 19px; background: color-mix(in srgb, var(--surface-1) 86%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent); }
+/* 上边照旧空 --pulse-clear；下边原来那一行空（--pulse-gap）留给框，这里由 .dock-above 的 margin-bottom 给，瓷白里只留上下对称的 9px */
+:root[data-skin="maid"] .pulse-body { width: fit-content; max-width: 100%; margin-top: var(--pulse-clear); padding: 9px calc(19px * var(--space)); }
+:root[data-skin="maid"] .loop-body { padding: var(--pulse-clear) 0 0; }
+:root[data-skin="maid"] .loop-pill { height: calc(var(--pulse-row) + 18px); padding: 0 calc(14px * var(--space)); }
 :root[data-skin="maid"] .setup-row { margin-bottom: 14px; }
 /* 首页那三颗（人格、预设、工作区）排在正中：上面是居中的标题，下面是蝴蝶结，原来靠左、悬在丝带上头，和谁都不对齐 */
 :root[data-skin="maid"] .stage.is-empty .setup-row { justify-content: center; margin-bottom: 20px; }
